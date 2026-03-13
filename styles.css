@@ -25,7 +25,7 @@ h1 {
 
 #heading {
     font-weight: 150;
-    margin-top: 0;
+    margin-top: -5px;
     color: #eee;
 }
 
@@ -34,7 +34,7 @@ span {
 }
 
 button {
-    padding: 5px 10px;
+    padding: 9px 10px;
     margin-top: 20px;
     margin-bottom: 20px;
     font-size: 0.8em;
@@ -42,7 +42,7 @@ button {
     color: #eee;
     box-shadow: none;
     cursor: pointer;
-    border-radius: 5px;
+    border-radius: 7px;
 }
 
 hr {
@@ -51,9 +51,16 @@ hr {
     background-color: #323e51;
 }
 
+.output-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
 .output {
-    display: inline-block;
+    margin-top: 20px;
     width: 211px;
     height: 39px;
     background-color: #2a3547;
+    border-radius: 5px;
 }
