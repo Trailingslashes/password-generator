@@ -7,21 +7,24 @@
         <title>Password Generator</title>
     </head>
     <body>
-        <div class="generator">
+        <div class="generator-container">
             <div class="generator-text">
                 <h1>Generate a <br /><span>random password</span></h1>
                 <p id="heading">Never use an insecure password again.</p>
-                <button>Generate passwords</button>
+                <button class="password-btn" onclick="generatePasswords()">Generate passwords</button>
                 <hr />
                 <div class="output-container">
-                    <div class="output">
+                    <div class="output-box">
                         <p id="password-one"></p>
+                        <button class="copy-btn" id="copy-btn-one">Copy Password</button>
+                        <span class="confirmationMessage"></span>
                     </div>
-                    <div class="output">
+                    <div class="output-box">
                         <p id="password-two"></p>
+                        <button class="copy-btn" id="copy-btn-two">Copy Password</button>
+                        <span class="confirmationMessage" style="color: green; margin-left: 10px;"></span>
                     </div>
                 </div>
-
         </div>
     </body>
     <script src="script.js"></script>

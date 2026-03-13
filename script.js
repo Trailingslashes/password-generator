@@ -92,3 +92,37 @@ const characters = [
   "/",
 ];
 
+const copyButtons = document.querySelectorAll(".copy-btn");
+const textToCopy = document.getElementById("password-one").textContent;
+const confirmationMessage = document.getElementById("confirmationMessage");
+
+function generatePassword() {
+  let password = "";
+  for (let i = 0; i < 15; i++) {
+    let randomIndex = Math.floor(Math.random() * characters.length);
+    password += characters[randomIndex];
+  }
+  return password;
+}
+
+function generatePasswords() {
+  document.getElementById("password-one").textContent = generatePassword();
+  document.getElementById("password-two").textContent = generatePassword();
+}
+
+copyButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const block = button.parentElement;
+    const password = block.querySelector("p").textContent;
+    const confirmationMessage = block.getElementsByClassName(
+      "confirmationMessage",
+    );
+
+    navigator.clipboard.writeText(password).then(() => {
+      confirmationMessage.innerText = "Copied!";
+      setTimeout(() => {
+        confirmationMessage.innerText = "";
+      }, 2000);
+    });
+  });
+});
