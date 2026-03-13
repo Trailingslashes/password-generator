@@ -114,15 +114,13 @@ copyButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const block = button.parentElement;
     const password = block.querySelector("p").textContent;
-    const confirmationMessage = block.getElementsByClassName(
-      "confirmationMessage",
-    );
+    const confirmationMessage = block.querySelector(".confirmationMessage");
 
     navigator.clipboard.writeText(password).then(() => {
-      confirmationMessage.innerText = "Copied!";
+      confirmationMessage.innerText = "Password Copied!";
       setTimeout(() => {
         confirmationMessage.innerText = "";
-      }, 2000);
+      }, 500);
     });
   });
 });
